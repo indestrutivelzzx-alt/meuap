@@ -25,15 +25,13 @@ jobs:
 
     - name: Build with Buildozer
       run: |
+        # Força a permissão correta e roda o Buildozer
         export PATH=$PATH:$HOME/.local/bin
-        yes | buildozer -v android debug > build_output.log 2>&1 || true
-        
-    - name: Show last lines of log
-      run: |
-        tail -n 50 build_output.log
+        chmod -R 777 .
+        yes | buildozer -v android debug
 
-    - name: Upload Log
+    - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: log-de-erro
-        path: build_output.log
+        name: meuapp-apk
+        path: bin/*.apk
