@@ -26,10 +26,14 @@ jobs:
     - name: Build with Buildozer
       run: |
         export PATH=$PATH:$HOME/.local/bin
-        echo "y" | buildozer -v android debug
+        yes | buildozer -v android debug > build_output.log 2>&1 || true
+        
+    - name: Show last lines of log
+      run: |
+        tail -n 50 build_output.log
 
-    - name: Upload APK
+    - name: Upload Log
       uses: actions/upload-artifact@v4
       with:
-        name: meuapp-apk
-        path: bin/*.apk
+        name: log-de-erro
+        path: build_output.log
