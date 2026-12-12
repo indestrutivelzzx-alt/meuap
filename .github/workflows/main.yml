@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
     - uses: actions/checkout@v4
@@ -25,9 +25,10 @@ jobs:
 
     - name: Build with Buildozer
       run: |
-        # Força a permissão correta e roda o Buildozer
         export PATH=$PATH:$HOME/.local/bin
-        chmod -R 777 .
+        # Limpa cache antigo que possa ter ficado corrompido
+        rm -rf .buildozer
+        # Roda a compilação
         yes | buildozer -v android debug
 
     - name: Upload APK
